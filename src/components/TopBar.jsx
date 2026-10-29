@@ -25,7 +25,7 @@ export default function TopBar({ soundOn, onToggleSound }) {
         <span>{time}</span>
       </div>
 
-      <div className="rounded-[22px] bg-hi px-[72px] py-2 text-xl font-bold tracking-[.35em] text-[#06121b] motion-safe:animate-logo max-[700px]:order-first max-[700px]:justify-self-center">
+      <div className="rounded-[22px] bg-hi px-[72px] py-2 text-xl font-bold tracking-[.35em] text-[#06121b] max-[700px]:whitespace-nowrap max-[700px]:px-8 max-[700px]:text-base max-[700px]:tracking-[.25em] motion-safe:animate-logo max-[700px]:order-first max-[700px]:justify-self-center">
         ANURAJ RIJAL
       </div>
 

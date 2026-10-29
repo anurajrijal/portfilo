@@ -1,37 +1,80 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 
-export default function Window({ title, heading, width, onClose, children }) {
+const CASCADE = 28; // px each newly opened window is offset from the previous one
+
+// A draggable, non-modal window. Drag it by the title bar; click anywhere on it to bring it to the front.
+export default function Window({ win, title, heading, width, onFocus, onMove, onClose, children }) {
+  const rootRef = useRef(null);
   const bodyRef = useRef(null);
   const closeRef = useRef(null);
+  const drag = useRef(null);
+  const titleId = 'wt-' + win.id;
+
+  // First paint: centre the window (plus a cascade offset) once we know how wide it is.
+  useLayoutEffect(() => {
+    if (win.x != null) return;
+    const w = rootRef.current.offsetWidth;
+    const x = Math.max(8, (window.innerWidth - w) / 2 + win.n * CASCADE - CASCADE);
+    const y = Math.max(8, 70 + win.n * CASCADE);
+    onMove(win.id, Math.min(x, Math.max(8, window.innerWidth - w - 8)), y);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Focus the first input in the window, otherwise the close button.
   useEffect(() => {
-    const input = bodyRef.current.querySelector('input');
+    const input = bodyRef.current.querySelector('input:not([type=file])');
     (input || closeRef.current).focus();
   }, []);
 
-  // Escape closes the window.
-  useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  const clamp = (x, y) => {
+    const w = rootRef.current.offsetWidth;
+    return [
+      Math.min(Math.max(x, 80 - w), window.innerWidth - 80), // keep part of the title bar reachable
+      Math.min(Math.max(y, 0), window.innerHeight - 60),
+    ];
+  };
+
+  const onDown = (e) => {
+    if (e.target.closest('button')) return;
+    drag.current = { dx: e.clientX - win.x, dy: e.clientY - win.y };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onDrag = (e) => {
+    if (!drag.current) return;
+    const [x, y] = clamp(e.clientX - drag.current.dx, e.clientY - drag.current.dy);
+    onMove(win.id, x, y);
+  };
+  const onUp = () => { drag.current = null; };
 
   return (
     <div
+      ref={rootRef}
       role="dialog"
-      aria-modal="true"
-      aria-labelledby="wt"
-      style={{ width: width || 'min(620px,94vw)' }}
-      className="fixed inset-x-0 bottom-[90px] top-[70px] m-auto h-fit max-h-[calc(100%-170px)] overflow-auto rounded-[10px] border border-hi bg-night2 shadow-win"
+      aria-labelledby={titleId}
+      onPointerDownCapture={() => onFocus(win.id)}
+      style={{
+        width: width || 'min(620px,94vw)',
+        left: win.x ?? 0,
+        top: win.y ?? 0,
+        zIndex: 10 + win.z,
+        visibility: win.x == null ? 'hidden' : 'visible',
+        // stop above the dock, wherever the window has been dragged to
+        maxHeight: 'max(200px, calc(100dvh - ' + (win.y ?? 0) + 'px - 104px))',
+      }}
+      className="fixed overflow-auto rounded-[10px] border border-hi bg-night2 shadow-win"
     >
-      <div className="sticky top-0 z-[2] flex items-center justify-between border-b border-line bg-night2 px-3.5 py-2.5">
-        <span id="wt">{title}</span>
+      <div
+        onPointerDown={onDown}
+        onPointerMove={onDrag}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
+        className="sticky top-0 z-[2] flex cursor-move touch-none select-none items-center justify-between border-b border-line bg-night2 px-3.5 py-2.5"
+      >
+        <span id={titleId}>{title}</span>
         <button
           ref={closeRef}
           type="button"
-          aria-label="Close window"
-          onClick={onClose}
+          aria-label={'Close ' + title}
+          onClick={() => onClose(win.id)}
           className="text-[22px] leading-none text-ink"
         >
           ×

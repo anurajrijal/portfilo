@@ -2,6 +2,7 @@ import { DOCK_ICONS } from './Icons';
 
 const ITEMS = [
   ['about', 'About'],
+  ['projects', 'Projects'],
   ['map', 'Network map'],
   ['term', 'IOS terminal'],
   ['sim', 'Network simulator'],

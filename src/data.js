@@ -6,6 +6,18 @@ export const WX_DEFAULT = { temp: 4, cond: 'Thunderstorm', icon: 'storm', humidi
 export const WX_LAT = null;
 export const WX_LON = null;
 
+// GitHub repo that holds your labs, as 'owner/repo' (must be public). Each top-level folder with a README.md
+// becomes a lab in projects.app (first '# ' line = title, 'Tags: a, b' line = tags, first image = topology,
+// .pkt = download). Leave null to show only the PROJECTS below.
+// GitHub repo whose latest release is offered for download in ccna_practice.app.
+export const APP_REPO = 'balkrishnaacharya/ccna-practice';
+
+export const LABS_REPO = 'anurajrijal/Networking';
+
+// Optional extra entries shown before the GitHub labs in projects.app (empty = labs only).
+// Shape: { id, kind, title, summary, tags: [], github, live, download, image, body }
+export const PROJECTS = [];
+
 // Your CCNA exam day (YYYY-MM-DD)
 export const EXAM_DATE = '2027-01-15';
 

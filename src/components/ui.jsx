@@ -4,7 +4,7 @@ import { forwardRef } from 'react';
 export const inputCls =
   'w-full rounded-md border border-line bg-well px-2.5 py-2 text-ink focus:outline focus:outline-1 focus:outline-hi max-[700px]:text-base';
 
-const swCls = 'rounded-md border border-line bg-panel px-2.5 py-1 text-xs text-hi';
+const swCls = 'rounded-md border border-line bg-panel px-2.5 py-1 text-xs text-hi disabled:opacity-40';
 
 export const Tag = ({ children }) => (
   <span className="mb-1.5 mr-1.5 inline-block rounded border border-line px-2 py-px text-xs text-warn">{children}</span>

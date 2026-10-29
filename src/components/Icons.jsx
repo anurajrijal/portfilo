@@ -28,6 +28,27 @@ const FILE_PATHS = {
       <path d="M20 16L11 36M26 16l9 20M14 40h18" />
     </>
   ),
+  download: (
+    <>
+      <rect x="6" y="8" width="34" height="40" rx="3" />
+      <path d="M23 16v16M16 26l7 7 7-7M14 41h18" />
+    </>
+  ),
+  dir: (
+    <>
+      <path d="M4 14V9h13l4 5h21v33H4z" />
+      <circle cx="23" cy="26" r="3" />
+      <circle cx="14" cy="41" r="3" />
+      <circle cx="32" cy="41" r="3" />
+      <path d="M21.5 28.5L15.5 38.5M24.5 28.5l6 10M17 41h12" />
+    </>
+  ),
+  folder: (
+    <>
+      <path d="M4 14h13l4 5h21v28H4z" />
+      <path d="M4 14v-4h11l3 4M12 30h22M12 38h22" />
+    </>
+  ),
   cli: (
     <>
       <rect x="5" y="10" width="36" height="32" />
@@ -53,6 +74,11 @@ export const DOCK_ICONS = {
     <>
       <circle cx="12" cy="8" r="4" />
       <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+    </>
+  ),
+  projects: (
+    <>
+      <path d="M3 7h7l2 2h9v10H3z" />
     </>
   ),
   map: (

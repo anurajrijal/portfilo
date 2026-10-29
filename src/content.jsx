@@ -1,13 +1,30 @@
 import { ROADMAP, SKILLS } from "./data";
 import { Rows, Tag } from "./components/ui";
+import { FileIcon } from "./components/Icons";
+import { iconCls } from "./components/Desktop";
+
+// Contents of a desktop folder: every file whose `parent` is the folder's id.
+function FolderView({ parent, onOpen }) {
+  return (
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-x-2 gap-y-4">
+      {FILES.filter((f) => f.parent === parent).map((f) => (
+        <button key={f.id} type="button" data-hover className={iconCls} onClick={(e) => onOpen(f.id, e.currentTarget)}>
+          <FileIcon type={f.icon || f.name.split(".").pop()} />
+          {f.name}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 /**
  * Every "file" on the desktop.
  *   id    – key used by the dock / windows
  *   name  – file name shown on the desktop and in the window title bar
  *   title – heading inside the window
- *   icon  – optional icon override (cloud | txt | pdf | net | cli); otherwise taken from the extension
+ *   icon  – optional icon override (cloud | txt | pdf | net | cli | folder | dir | download); otherwise taken from the extension
  *   hide  – not shown on the desktop (opened from elsewhere)
+ *   parent – id of the folder this file lives in (also set hide: true)
  *   view  – static content component; apps (map, sim, weather…) are rendered in App.jsx
  *   width – optional window width
  */
@@ -26,7 +43,42 @@ export const FILES = [
       </>
     ),
   },
-  { id: "map", name: "network_map.app", title: "Lab topology", icon: "net" },
+  {
+    id: "projects",
+    name: "projects.app",
+    title: "Projects and labs",
+    icon: "folder",
+    width: "min(820px,96vw)",
+  },
+  {
+    id: "ccna",
+    name: "ccna_practice.app",
+    title: "CCNA Practice app",
+    icon: "download",
+  },
+  {
+    id: "builder",
+    name: "network_builder.app",
+    title: "Network builder",
+    icon: "net",
+    width: "min(860px,96vw)",
+  },
+  {
+    id: "netfolder",
+    name: "network_tools",
+    title: "Network tools",
+    icon: "dir",
+    width: "min(440px,94vw)",
+    view: (props) => <FolderView parent="netfolder" {...props} />,
+  },
+  {
+    id: "map",
+    name: "network_map.app",
+    title: "Lab topology",
+    icon: "net",
+    hide: true,
+    parent: "netfolder",
+  },
   {
     id: "cisco",
     name: "cisco_certs.info",
@@ -38,6 +90,8 @@ export const FILES = [
     name: "network_sim.app",
     title: "Network simulator",
     icon: "net",
+    hide: true,
+    parent: "netfolder",
     width: "min(700px,96vw)",
   },
   { id: "weather", name: "weather.app", title: "Weather", icon: "cloud" },
@@ -54,52 +108,6 @@ export const FILES = [
     name: "subnet_calc.app",
     title: "Subnet calculator",
     icon: "net",
-  },
-  {
-    id: "lab1",
-    name: "vlan_lab.pkt",
-    title: "VLANs and trunking",
-    view: () => (
-      <>
-        <p>
-          Segmented a small office into 3 VLANs, set up 802.1Q trunks and
-          inter-VLAN routing (router-on-a-stick).
-        </p>
-        <Tag>VLAN</Tag>
-        <Tag>802.1Q</Tag>
-        <Tag>Packet Tracer</Tag>
-      </>
-    ),
-  },
-  {
-    id: "lab2",
-    name: "ospf_lab.pkt",
-    title: "OSPF multi-area",
-    view: () => (
-      <>
-        <p>
-          Configured single-area OSPF across 4 routers and verified neighbors,
-          DR/BDR election and routes.
-        </p>
-        <Tag>OSPFv2</Tag>
-        <Tag>show ip route</Tag>
-      </>
-    ),
-  },
-  {
-    id: "lab3",
-    name: "acl_nat_lab.pkt",
-    title: "ACLs and NAT",
-    view: () => (
-      <>
-        <p>
-          Wrote standard and extended ACLs, then added PAT so the LAN reaches
-          the internet through one public IP.
-        </p>
-        <Tag>ACL</Tag>
-        <Tag>NAT/PAT</Tag>
-      </>
-    ),
   },
   {
     id: "skills",
@@ -121,7 +129,7 @@ export const FILES = [
     view: () => (
       <>
         <p>
-          Email: <a href="anurajrijal78@gmail.com">anurajrijal78@gmail.com</a>
+          Email: <a href="mailto:anurajrijal78@gmail.com">anurajrijal78@gmail.com</a>
         </p>
         <p>
           <a href="https://www.linkedin.com/in/anurajrijal/?isSelfProfile=true">
