@@ -49,6 +49,42 @@ const FILE_PATHS = {
       <path d="M4 14v-4h11l3 4M12 30h22M12 38h22" />
     </>
   ),
+  video: (
+    <>
+      <rect x="4" y="12" width="38" height="28" rx="7" />
+      <path d="M19 20v12l10-6z" />
+    </>
+  ),
+  film: (
+    <>
+      <rect x="5" y="12" width="36" height="30" rx="2" />
+      <path d="M5 20h36M12 12l5 8M22 12l5 8M32 12l5 8" />
+    </>
+  ),
+  image: (
+    <>
+      <rect x="5" y="10" width="36" height="34" rx="2" />
+      <circle cx="15" cy="20" r="4" />
+      <path d="M5 38l11-11 8 8 7-7 10 10" />
+    </>
+  ),
+  game: (
+    <>
+      <rect x="4" y="16" width="38" height="24" rx="10" />
+      <path d="M14 23v10M9 28h10M30 25h.5M34 31h.5" />
+    </>
+  ),
+  bin: (
+    <>
+      <path d="M9 14h28M18 14V9h10v5M12 14l2 34h18l2-34M19 21v20M27 21v20" />
+    </>
+  ),
+  momo: (
+    <>
+      <path d="M5 40c0-13 9-21 18-24 9 3 18 11 18 24-5 5-31 5-36 0z" />
+      <path d="M23 16v10M23 16c-2 5-6 8-10 10M23 16c2 5 6 8 10 10" />
+    </>
+  ),
   cli: (
     <>
       <rect x="5" y="10" width="36" height="32" />

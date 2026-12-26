@@ -1,13 +1,10 @@
 import { useEffect, useState } from "react";
+import Menu from "./Menu";
 
 const fmt = () =>
-  "Local time: " +
   new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 
-const menuCls =
-  "text-dim after:ml-2 after:inline-block after:border-4 after:border-transparent after:border-t-[5px] after:border-t-dim after:align-[-2px] after:content-['']";
-
-export default function TopBar({ soundOn, onToggleSound }) {
+export default function TopBar({ onLogout, menus, t, soundOn, onToggleSound }) {
   const [time, setTime] = useState(fmt);
   useEffect(() => {
     const id = setInterval(() => setTime(fmt()), 30000);
@@ -17,12 +14,10 @@ export default function TopBar({ soundOn, onToggleSound }) {
   return (
     <header className="relative grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-6 pb-[38px] pt-3.5 text-sm text-ink max-[700px]:grid-cols-1">
       <div className="flex flex-wrap items-center gap-[22px]">
-        {["File", "Edit", "Language", "Info"].map((m) => (
-          <span key={m} className={menuCls}>
-            {m}
-          </span>
+        {menus.map((m, i) => (
+          <Menu key={i} label={m.label} items={m.items} />
         ))}
-        <span>{time}</span>
+        <span>{t.time + time}</span>
       </div>
 
       <div className="rounded-[22px] bg-hi px-[72px] py-2 text-xl font-bold tracking-[.35em] text-[#06121b] max-[700px]:whitespace-nowrap max-[700px]:px-8 max-[700px]:text-base max-[700px]:tracking-[.25em] motion-safe:animate-logo max-[700px]:order-first max-[700px]:justify-self-center">
@@ -54,10 +49,10 @@ export default function TopBar({ soundOn, onToggleSound }) {
         <span>Local Terminal: R1-CORE</span>
         <button
           type="button"
-          onClick={() => window.location.reload()}
+          onClick={onLogout}
           className="inline-flex items-center gap-2 p-0 text-ink"
         >
-          Log Out
+          {t.logout}
           <svg
             width="18"
             height="18"

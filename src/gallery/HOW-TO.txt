@@ -1,0 +1,2 @@
+Put .jpg, .png or .webp pictures in this folder. They appear in the gallery on the website.
+The file name is used as the caption. Everything here becomes public once the site is published.

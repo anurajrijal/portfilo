@@ -3,7 +3,7 @@ import { CMD } from '../data';
 import { snd } from '../lib/audio';
 import { Pre, inputCls } from '../components/ui';
 
-export default function IosTerminal() {
+export default function IosTerminal({ shell }) {
   const [lines, setLines] = useState([{ kind: 'hint' }]);
   const [value, setValue] = useState('');
   const outRef = useRef(null);
@@ -21,7 +21,10 @@ export default function IosTerminal() {
       setLines([]);
       return;
     }
-    const out = Object.hasOwn(CMD, c) ? CMD[c] : '% Invalid input. Type help.';
+    // Site commands (open, theme, ls...) first, then the simulated router commands.
+    let out = shell(c, e.target);
+    if (out == null) out = Object.hasOwn(CMD, c) ? CMD[c] : '% Invalid input. Type help.';
+    else if (c === 'help') out = CMD.help + '\n' + out;
     setLines((l) => [...l, { kind: 'cmd', text: 'R1#' + c }, { kind: 'out', text: out }]);
   };
 

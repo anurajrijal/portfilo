@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 const CASCADE = 28; // px each newly opened window is offset from the previous one
 
 // A draggable, non-modal window. Drag it by the title bar; click anywhere on it to bring it to the front.
-export default function Window({ win, title, heading, width, onFocus, onMove, onClose, children }) {
+export default function Window({ win, title, heading, width, onFocus, onMove, onMinimize, onClose, children }) {
   const rootRef = useRef(null);
   const bodyRef = useRef(null);
   const closeRef = useRef(null);
@@ -57,8 +57,9 @@ export default function Window({ win, title, heading, width, onFocus, onMove, on
         top: win.y ?? 0,
         zIndex: 10 + win.z,
         visibility: win.x == null ? 'hidden' : 'visible',
+        display: win.min ? 'none' : undefined,
         // stop above the dock, wherever the window has been dragged to
-        maxHeight: 'max(200px, calc(100dvh - ' + (win.y ?? 0) + 'px - 104px))',
+        maxHeight: 'max(200px, calc(100dvh - ' + (win.y ?? 0) + 'px - 140px))',
       }}
       className="fixed overflow-auto rounded-[10px] border border-hi bg-night2 shadow-win"
     >
@@ -70,6 +71,15 @@ export default function Window({ win, title, heading, width, onFocus, onMove, on
         className="sticky top-0 z-[2] flex cursor-move touch-none select-none items-center justify-between border-b border-line bg-night2 px-3.5 py-2.5"
       >
         <span id={titleId}>{title}</span>
+        <span className="flex items-center gap-3">
+        <button
+          type="button"
+          aria-label={'Minimize ' + title}
+          onClick={() => onMinimize(win.id)}
+          className="text-[18px] leading-none text-ink"
+        >
+          —
+        </button>
         <button
           ref={closeRef}
           type="button"
@@ -79,6 +89,7 @@ export default function Window({ win, title, heading, width, onFocus, onMove, on
         >
           ×
         </button>
+        </span>
       </div>
       <div ref={bodyRef} className="px-[18px] pb-5 pt-4 [&_a]:text-hi [&_p]:mb-3 [&_p]:max-w-[62ch]">
         <h2 className="mb-2 text-xl text-hi">{heading}</h2>

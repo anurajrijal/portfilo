@@ -6,10 +6,10 @@ export default {
       colors: {
         night: '#070d16',
         night2: '#0c1624',
-        line: '#1f4256',
+        line: 'rgb(var(--line) / <alpha-value>)',
         ink: '#b9d3dd',
         dim: '#6a8794',
-        hi: '#7fc4d6',
+        hi: 'rgb(var(--hi) / <alpha-value>)',
         warn: '#f0a23c',
         ok: '#5fd08a',
         well: '#050a12',
@@ -22,7 +22,7 @@ export default {
       backgroundImage: {
         crt: 'repeating-linear-gradient(0deg,rgba(120,190,220,.045) 0 1px,transparent 1px 3px), radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.6))',
         scanbar: 'linear-gradient(transparent,rgba(127,196,214,.045),transparent)',
-        progress: 'repeating-linear-gradient(90deg,#7fc4d6 0 6px,transparent 6px 9px)',
+        progress: 'repeating-linear-gradient(90deg,rgb(var(--hi)) 0 6px,transparent 6px 9px)',
         card: 'linear-gradient(160deg,#10283a,#0a1522)',
       },
       boxShadow: { win: '0 20px 60px #000a' },

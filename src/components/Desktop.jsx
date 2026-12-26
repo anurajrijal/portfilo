@@ -5,7 +5,7 @@ export const iconCls =
 
 export default function Desktop({ files, onOpen }) {
   return (
-    <main className="grid max-w-[760px] grid-cols-[repeat(auto-fill,minmax(112px,1fr))] gap-x-2 gap-y-[18px] px-6 pb-[110px] pt-7">
+    <main className="grid max-w-[760px] grid-cols-[repeat(auto-fill,minmax(112px,1fr))] gap-x-2 gap-y-[18px] px-6 pb-[160px] pt-7">
       {files.map((f) => (
         <button
           key={f.id}

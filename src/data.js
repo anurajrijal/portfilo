@@ -18,6 +18,9 @@ export const LABS_REPO = 'anurajrijal/Networking';
 // Shape: { id, kind, title, summary, tags: [], github, live, download, image, body }
 export const PROJECTS = [];
 
+// Your CV for File > Download CV. Put the PDF in public/ and write its path here, e.g. '/cv.pdf'.
+export const CV_URL = null;
+
 // Your CCNA exam day (YYYY-MM-DD)
 export const EXAM_DATE = '2027-01-15';
 
@@ -52,7 +55,7 @@ export const CMD = {
   'show ip route': 'O  192.168.30.0/24 [110/2] via 192.168.0.2\nC  192.168.10.0/24 is directly connected, Gi0/1.10\nC  192.168.20.0/24 is directly connected, Gi0/1.20\nS* 0.0.0.0/0 via 203.0.113.1',
   'show version': 'Cisco IOS Software (simulated)\nUptime: 42 days\nCertification status: CCNA in progress',
   'ping 192.168.10.1': '!!!!!\nSuccess rate is 100 percent (5/5)',
-  whoami: 'your_handle – network engineer in training',
+  whoami: 'Anuraj Rijal – network engineer in training',
 };
 
 // ---- Cisco certification info ----

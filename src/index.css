@@ -6,15 +6,39 @@
    custom cursors, page background, and scrollbar styling. */
 @layer base {
   :root {
+    --hi: 127 196 214;
+    --line: 31 66 86;
     --cur-arrow: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'><polygon points='3,3 25,11 15,15 11,25' fill='%237fc4d6' fill-opacity='.35' stroke='white' stroke-width='2.5' stroke-linejoin='round'/></svg>") 3 3, default;
     --cur-hand: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'><polygon points='3,3 25,11 15,15 11,25' fill='%23f0a23c' fill-opacity='.35' stroke='white' stroke-width='2.5' stroke-linejoin='round'/></svg>") 3 3, pointer;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
+  :root[data-theme='green'] {
+    --hi: 95 208 138;
+    --line: 33 82 58;
+  }
+  :root[data-theme='amber'] {
+    --hi: 240 184 90;
+    --line: 92 68 32;
+  }
   html {
     height: 100%;
     scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+  :root[data-wall='grid'] body {
+    background-image: linear-gradient(rgb(var(--line) / 0.45) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--line) / 0.45) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  :root[data-wall='stars'] body {
+    background-image: radial-gradient(#fff8 1px, transparent 1.5px), radial-gradient(#fff5 1px, transparent 1.5px);
+    background-size: 90px 90px, 57px 57px;
+    background-position: 0 0, 23px 31px;
+  }
+  :root[data-wall='sunset'] body {
+    background-image: linear-gradient(#050a14 30%, #2a1840 65%, #7a3b2e);
+    background-attachment: fixed;
   }
   html,
   body {
